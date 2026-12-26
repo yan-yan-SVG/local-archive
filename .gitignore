@@ -1,0 +1,25 @@
+node_modules/
+dist/
+dist-test/
+release/
+release-*/
+dist-package/
+dist-*/
+tmp/
+.workbuddy/
+docs/videos/*.mp4
+screenshots/
+.electron-cache/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.chk*.cjs
+.p*.cjs
+.env
+.env.*
+!.env.example
+
+# 注意：build/ 下的图标由 `npm run icon`（及 postinstall）自动生成，
+# 未纳入版本管理；若克隆后打包报缺图标，执行 npm run icon 即可。

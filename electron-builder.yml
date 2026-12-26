@@ -1,0 +1,67 @@
+appId: com.localarchive.app
+productName: Local Archive
+copyright: Copyright © 2026 Local Archive Contributors
+directories:
+  # 固定输出目录。之前每次打包手动覆盖成不同目录（dist-fixed/dist-icon/dist-ref…），
+  # 累积出 1.7GB 重复产物。统一到这里，npm run clean 才能一次清干净。
+  output: dist-package
+  buildResources: build
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  # 窗口与托盘图标随包分发（asar 内部不便直接读取二进制资源）。
+  # tray-N.png 是按 DPI 重绘的多档托盘资源，主进程会合并成同一个 NativeImage。
+  - from: build
+    to: build
+    filter:
+      - icon.png
+      - icon.ico
+      - tray.ico
+      - tray.png
+      - tray@2x.png
+      - tray-*.png
+  # 许可证随包分发，满足 MIT 许可的署名义务
+  - from: LICENSE
+    to: LICENSE
+extraMetadata:
+  main: dist/main/index.js
+asar: true
+asarUnpack: []
+electronDist: node_modules/electron/dist
+compression: maximum
+removePackageScripts: true
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  executableName: LocalArchive
+  legalTrademarks: Local Archive
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Local Archive
+  installerLanguages: [zh_CN]
+  language: 2052
+  displayLanguageSelector: false
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  menuCategory: false
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+  requestExecutionLevel: user
+  unpackDirName: LocalArchive-Portable
+# 本项目不接入自动更新，故不配置 publish 段。
+# 如需接入 GitHub Releases 自动更新，取消下面注释并补齐 repository 字段：
+# publish:
+#   provider: github
+#   owner: <你的账号>
+#   repo: <你的仓库>
